@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Todo</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <h1>Focus Todo</h1>
+        <p>Plan less. Finish more.</p>
+      </header>
+
+      <main class="card">
+        <form id="todo-form" class="todo-form">
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="120"
+            placeholder="Add a task..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Add</button>
+        </form>
+
+        <section class="toolbar">
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+          <button id="clear-completed" class="ghost-btn">Clear completed</button>
+        </section>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+        <footer class="statusbar">
+          <span id="items-left">0 items left</span>
+          <span id="items-total">0 total</span>
+        </footer>
+      </main>
+    </div>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-label">
+          <input type="checkbox" class="todo-toggle" />
+          <span class="todo-text"></span>
+        </label>
+        <div class="todo-actions">
+          <button class="icon-btn edit-btn" title="Edit task">Edit</button>
+          <button class="icon-btn delete-btn" title="Delete task">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
